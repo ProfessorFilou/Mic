@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leise-Bälle</title>
+
+  <style>
+    :root {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #263b32;
+      background: #eaf4e8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 24px;
+      display: grid;
+      place-items: center;
+    }
+
+    main {
+      width: min(900px, 100%);
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+    }
+
+    .intro {
+      max-width: 560px;
+      margin: 0 auto 22px;
+      line-height: 1.5;
+    }
+
+    .scene {
+      position: relative;
+      height: min(58vh, 440px);
+      min-height: 300px;
+      overflow: hidden;
+      border: 4px solid white;
+      border-radius: 28px;
+      background:
+        radial-gradient(ellipse at 18% 19%, #fff8 0 5%, transparent 6%),
+        linear-gradient(#bde8e3 0 56%, #a9d889 56% 74%, #7cbd70 74%);
+      box-shadow: 0 14px 40px #365d4024;
+      transition: filter .5s;
+    }
+
+    .scene.loud {
+      filter: saturate(.65) brightness(.88);
+    }
+
+    .sun {
+      position: absolute;
+      top: 28px;
+      right: 48px;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: #ffe28a;
+      box-shadow: 0 0 0 14px #ffe28a35;
+    }
+
+    .hill {
+      position: absolute;
+      bottom: -75px;
+      width: 75%;
+      height: 170px;
+      border-radius: 50%;
+      background: #91ca72;
+    }
+
+    .hill.one {
+      left: -15%;
+    }
+
+    .hill.two {
+      right: -20%;
+      bottom: -95px;
+      background: #79b968;
+    }
+
+    .ball {
+      position: absolute;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      width: 82px;
+      height: 82px;
+      border: 3px solid #ffffffb8;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 29% 23%, #ffffffee 0 5%, transparent 6%),
+        radial-gradient(circle at 35% 30%, #ffffff8c, transparent 38%),
+        var(--ball-color);
+      box-shadow:
+        inset -10px -12px 18px #0002,
+        inset 5px 5px 10px #ffffff55,
+        0 9px 18px #24452930;
+      transform: translate(-50%, -50%);
+      transition: opacity .45s, scale .45s;
+      animation: wiggle 2.8s ease-in-out infinite;
+    }
+
+    .ball.gone {
+      opacity: 0;
+      scale: .4;
+      pointer-events: none;
+    }
+
+    .eyes {
+      display: flex;
+      gap: 10px;
+      transform: translateY(-5px);
+    }
+
+    .eye {
+      position: relative;
+      width: 17px;
+      height: 21px;
+      border: 1px solid #e9e7df;
+      border-radius: 50%;
+      background: white;
+      box-shadow: 0 2px 3px #0002;
+    }
+
+    .eye::after {
+      content: "";
+      position: absolute;
+      width: 7px;
+      height: 9px;
+      left: 6px;
+      top: 7px;
+      border-radius: 50%;
+      background: #26342d;
+    }
+
+    .eye::before {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      width: 3px;
+      height: 3px;
+      left: 8px;
+      top: 8px;
+      border-radius: 50%;
+      background: white;
+    }
+
+    .mouth {
+      position: absolute;
+      top: 50px;
+      width: 12```html
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leise-Bälle</title>
+
+  <style>
+    :root {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #263b32;
+      background: #eaf4e8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 24px;
+      display: grid;
+      place-items: center;
+    }
+
+    main {
+      width: min(900px, 100%);
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+    }
+
+    .intro {
+      max-width: 560px;
+      margin: 0 auto 22px;
+      line-height: 1.5;
+    }
+
+    .scene {
+      position: relative;
+      height: min(58vh, 440px);
+      min-height: 300px;
+      overflow: hidden;
+      border: 4px solid white;
+      border-radius: 28px;
+      background:
+        radial-gradient(ellipse at 18% 19%, #fff8 0 5%, transparent 6%),
+        linear-gradient(#bde8e3 0 56%, #a9d889 56% 74%, #7cbd70 74%);
+      box-shadow: 0 14px 40px #365d4024;
+      transition: filter .5s;
+    }
+
+    .scene.loud {
+      filter: saturate(.65) brightness(.88);
+    }
+
+    .sun {
+      position: absolute;
+      top: 28px;
+      right: 48px;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: #ffe28a;
+      box-shadow: 0 0 0 14px #ffe28a35;
+    }
+
+    .hill {
+      position: absolute;
+      bottom: -75px;
+      width: 75%;
+      height: 170px;
+      border-radius: 50%;
+      background: #91ca72;
+    }
+
+    .hill.one { left: -15%; }
+
+    .hill.two {
+      right: -20%;
+      bottom: -95px;
+      background: #79b968;
+    }
+
+    .ball {
+      position: absolute;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      width: 82px;
+      height: 82px;
+      border: 3px solid #ffffffb8;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 29% 23%, #ffffffee 0 5%, transparent 6%),
+        radial-gradient(circle at 35% 30%, #ffffff8c, transparent 38%),
+        var(--ball-color);
+      box-shadow:
+        inset -10px -12px 18px #0002,
+        inset 5px 5px 10px #ffffff55,
+        0 9px 18px #24452930;
+      transform: translate(-50%, -50%);
+      transition: opacity .45s, scale .45s;
+      animation: wiggle 2.8s ease-in-out infinite;
+    }
+
+    .ball.gone {
+      opacity: 0;
+      scale: .4;
+      pointer-events: none;
+    }
+
+    .eyes {
+      display: flex;
+      gap: 10px;
+      transform: translateY(-5px);
+    }
+
+    .eye {
+      position: relative;
+      width: 17px;
+      height: 21px;
+      border: 1px solid #e9e7df;
+      border-radius: 50%;
+      background: white;
+      box-shadow: 0 2px 3px #0002;
+    }
+
+    .eye::after {
+      content: "";
+      position: absolute;
+      width: 7px;
+      height: 9px;
+      left: 6px;
+      top: 7px;
+      border-radius: 50%;
+      background: #26342d;
+    }
+
+    .eye::before {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      width: 3px;
+      height: 3px;
+      left: 8px;
+      top: 8px;
+      border-radius: 50%;
+      background: white;
+    }
+
+    .mouth {
+      position: absolute;
+      top: 50px;
+      width: 12px;
+      height: 7px;
+      border-bottom: 2px solid #65434a;
+      border-radius: 50%;
+    }
+
+    .ball::before,
+    .ball::after {
+      content: "";
+      position: absolute;
+      top: 43px;
+      width: 11px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ff8da566;
+    }
+
+    .ball::before { left: 14px; }
+    .ball::after { right: 14px; }
+
+    @keyframes wiggle {
+      0%, 100% { rotate: -4deg; }
+      50% { rotate: 4deg; }
+    }
+
+    .scene.rainbow .ball {
+      background:
+        radial-gradient(circle at 29% 23%, #ffffffee 0 5%, transparent 6%),
+        radial-gradient(circle at 35% 30%, #ffffff8c, transparent 38%),
+        conic-gradient(
+          #ff647c, #ffb84d, #ffe45c, #72dc91,
+          #59c9ed, #7883f5, #bc71e8, #ff647c
+        );
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    button, select {
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 19px;
+      font: inherit;
+    }
+
+    button {
+      color: white;
+      background: #397d51;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    button:hover { background: #2c6842; }
+    button:disabled { opacity: .65; cursor: default; }
+    select { color: #263b32; background: white; }
+
+    .status {
+      min-height: 1.5em;
+      margin: 14px 0 0;
+    }
+
+    .meter {
+      width: min(300px, 85vw);
+      accent-color: #397d51;
+    }
+
+    .hint {
+      color: #496252;
+      font-size: .9rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      \*, \*::before, \*::after {
+        animation-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>Leise-Bälle</h1>
+    <p class="intro">
+      Wenn es ruhig bleibt, trauen sich die Bälle heraus.
+      Wird es zu laut, verstecken sie sich wieder.
+    </p>
+
+    <section class="scene" id="scene" aria-label="Eine Wiese mit bunten Bällen">
+      <div class="sun"></div>
+      <div class="hill one"></div>
+      <div class="hill two"></div>
+      <div id="balls"></div>
+    </section>
+
+    <div class="controls">
+      <button id="start" type="button">Mikrofon starten</button>
+
+      <label for="sensitivity">Empfindlichkeit</label>
+      <select id="sensitivity">
+        <option value="0.035">Niedrig</option>
+        <option value="0.07" selected>Mittel</option>
+        <option value="0.13">Hoch</option>
+      </select>
+    </div>
+
+    <p class="status" id="status" aria-live="polite">
+      Drücke „Mikrofon starten“, um loszulegen.
+    </p>
+
+    <input
+      class="meter"
+      id="meter"
+      type="range"
+      min="0"
+      max="100"
+      value="0"
+      disabled
+      aria-label="Lautstärke"
+    >
+
+    <p class="hint">
+      Die Lautstärke wird lokal im Browser gemessen. Es wird nichts aufgenommen oder übertragen.
+    </p>
+  </main>
+
+  <script>
+    const colors = [
+      "#f28c72", "#f4c94e", "#75b9e8",
+      "#bd8be0", "#f39ac2", "#78c69a"
+    ];
+
+    const positions = [
+      [14, 60], [29, 43], [43, 64],
+      [58, 45], [73, 62], [84, 42]
+    ];
+
+    const ballLayer = document.getElementById("balls");
+    const scene = document.getElementById("scene");
+    const status = document.getElementById("status");
+    const meter = document.getElementById("meter");
+    const startButton = document.getElementById("start");
+    const sensitivity = document.getElementById("sensitivity");
+
+    const balls = positions.map(([x, y], i) => {
+      const ball = document.createElement("div");
+      ball.className = "ball gone";
+      ball.style.left = `${x}%`;
+      ball.style.top = `${y}%`;
+      ball.style.setProperty("--ball-color", colors[i]);
+      ball.dataset.x = x;
+      ball.dataset.y = y;
+      ball.innerHTML =
+        '<div class="eyes"><i class="eye"></i><i class="eye"></i></div>' +
+        '<i class="mouth"></i>';
+      ballLayer.appendChild(ball);
+      return ball;
+    });
+
+    const rainbowButton = document.createElement("button");
+    rainbowButton.type = "button";
+    rainbowButton.textContent = "🌈 Regenbogen";
+    rainbowButton.setAttribute("aria-pressed", "false");
+    document.querySelector(".controls").appendChild(rainbowButton);
+
+    rainbowButton.addEventListener("click", () => {
+      const enabled = scene.classList.toggle("rainbow");
+      rainbowButton.setAttribute("aria-pressed", String(enabled));
+      rainbowButton.textContent = enabled
+        ? "🌈 Regenbogen an"
+        : "🌈 Regenbogen";
+    });
+
+    let audioContext;
+    let stream;
+    let quietSince = 0;
+    let lastAppeared = 0;
+    let visibleCount = 0;
+    let animationFrame;
+    let rollingTimer;
+
+    function rollBalls() {
+      for (const ball of balls) {
+        if (ball.classList.contains("gone")) continue;
+
+        let x = Number(ball.dataset.x);
+        let y = Number(ball.dataset.y);
+
+        x += (Math.random() - 0.5) * 1.1;
+        y += (Math.random() - 0.5) * 0.7;
+
+        x = Math.max(8, Math.min(92, x));
+        y = Math.max(38, Math.min(78, y));
+
+        ball.dataset.x = x;
+        ball.dataset.y = y;
+        ball.style.left = `${x}%`;
+        ball.style.top = `${y}%`;
+      }
+
+      rollingTimer = setTimeout(rollBalls, 450);
+    }
+
+    rollBalls();
+
+    startButton.addEventListener("click", async () => {
+      startButton.disabled = true;
+      status.textContent = "Mikrofon wird gestartet …";
+
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+        const source = audioContext.createMediaStreamSource(stream);
+        const analyser = audioContext.createAnalyser();
+        analyser.fftSize = 512;
+        source.connect(analyser);
+
+        const samples = new Uint8Array(analyser.fftSize);
+
+        startButton.textContent = "Mikrofon läuft";
+        status.textContent = "Die Bälle warten auf einen ruhigen Moment.";
+
+        function checkSound() {
+          analyser.getByteTimeDomainData(samples);
+
+          let sum = 0;
+          for (const sample of samples) {
+            const value = (sample - 128) / 128;
+            sum += value * value;
+          }
+
+          const volume = Math.sqrt(sum / samples.length);
+          meter.value = Math.min(100, Math.round(volume * 450));
+
+          if (volume < Number(sensitivity.value)) {
+            scene.classList.remove("loud");
+
+            if (!quietSince) quietSince = Date.now();
+
+            if (
+              Date.now() - quietSince > 3500 &&
+              Date.now() - lastAppeared > 4500
+            ) {
+              const nextBall = balls.find(ball =>
+                ball.classList.contains("gone")
+              );
+
+              if (nextBall) {
+                nextBall.classList.remove("gone");
+                visibleCount++;
+                lastAppeared = Date.now();
+
+                status.textContent =
+                  `Toll – ${visibleCount} ` +
+                  `${visibleCount === 1 ? "Ball ist" : "Bälle sind"} draußen.`;
+              }
+            }
+          } else {
+            quietSince = 0;
+            scene.classList.add("loud");
+
+            if (visibleCount > 0) {
+              balls[visibleCount - 1].classList.add("gone");
+              visibleCount--;
+              status.textContent =
+                "Oh, es war zu laut – ein Ball hat sich versteckt.";
+            } else {
+              status.textContent =
+                "Noch etwas ruhiger, dann kommen die Bälle heraus.";
+            }
+          }
+
+          animationFrame = requestAnimationFrame(checkSound);
+        }
+
+        checkSound();
+      } catch (error) {
+        status.textContent =
+          "Mikrofonzugriff nicht möglich. Prüfe die Browser-Berechtigung " +
+          "und lade die Seite über HTTPS oder localhost.";
+        startButton.disabled = false;
+        startButton.textContent = "Erneut versuchen";
+      }
+    });
+
+    window.addEventListener("beforeunload", () => {
+      cancelAnimationFrame(animationFrame);
+      clearTimeout(rollingTimer);
+
+      if (stream) {
+        stream.getTracks().forEach(track => track.stop());
+      }
+
+      if (audioContext) {
+        audioContext.close();
+      }
+    });
+  </script>
+</body>
+</html>
